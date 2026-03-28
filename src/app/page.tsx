@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import { useState } from "react";
 
 export interface Product {
@@ -72,10 +73,18 @@ export default function Home() {
   };
 
   return (
-    <div className="flex min-h-screen flex-col bg-zinc-50 text-zinc-900">
-      <header className="border-b border-zinc-200/80 bg-white/80 backdrop-blur-sm">
-        <div className="mx-auto flex w-full max-w-6xl items-center px-4 py-5 sm:px-6">
-          <h1 className="text-xl font-bold tracking-tight text-zinc-900 sm:text-2xl">
+    <div className="flex min-h-screen flex-col bg-[#f5f0e8] text-stone-900">
+      <header className="border-b border-amber-200/80 bg-[#faf6ed] backdrop-blur-sm">
+        <div className="mx-auto flex w-full max-w-6xl items-center gap-4 px-4 py-4 sm:px-6">
+          <Image
+            src="/logo.png"
+            alt="Logo MiAppCatálogo"
+            width={52}
+            height={52}
+            className="h-12 w-12 shrink-0 object-contain sm:h-[52px] sm:w-[52px]"
+            priority
+          />
+          <h1 className="text-xl font-bold tracking-tight text-stone-900 sm:text-2xl">
             MiAppCatálogo
           </h1>
         </div>
@@ -83,15 +92,15 @@ export default function Home() {
 
       <main className="mx-auto flex w-full max-w-6xl flex-1 flex-col gap-6 px-4 py-8 sm:px-6 lg:flex-row lg:gap-8">
         <section className="flex w-full flex-col lg:max-w-md lg:flex-shrink-0 xl:max-w-lg">
-          <div className="rounded-xl border border-zinc-100 bg-white p-6 shadow-md shadow-zinc-200/50">
-            <h2 className="text-lg font-bold text-zinc-900 sm:text-xl">Registrar Producto</h2>
-            <p className="mt-1 text-sm text-zinc-500">
+          <div className="rounded-xl border border-amber-100 bg-[#fffdf8] p-6 shadow-md shadow-amber-900/10">
+            <h2 className="text-lg font-bold text-stone-900 sm:text-xl">Registrar Producto</h2>
+            <p className="mt-1 text-sm text-stone-600">
               Ingresa los detalles para añadir un nuevo artículo al catálogo.
             </p>
 
             <div className="mt-6 space-y-5">
               <div>
-                <label htmlFor="product-name" className="block text-sm font-medium text-zinc-800">
+                <label htmlFor="product-name" className="block text-sm font-medium text-stone-800">
                   Nombre del producto
                 </label>
                 <input
@@ -103,12 +112,12 @@ export default function Home() {
                     setForm((f) => ({ ...f, name: e.target.value }));
                   }}
                   placeholder="Ej. Computadora portátil"
-                  className="mt-1.5 w-full rounded-lg border border-zinc-200 bg-white px-3 py-2.5 text-zinc-900 placeholder:text-zinc-400 outline-none ring-zinc-900/5 transition focus:border-emerald-500 focus:ring-2 focus:ring-emerald-500/20"
+                  className="mt-1.5 w-full rounded-lg border border-amber-200/90 bg-white px-3 py-2.5 text-stone-900 placeholder:text-stone-400 outline-none transition focus:border-amber-500 focus:ring-2 focus:ring-amber-400/30"
                 />
               </div>
 
               <div>
-                <label htmlFor="product-details" className="block text-sm font-medium text-zinc-800">
+                <label htmlFor="product-details" className="block text-sm font-medium text-stone-800">
                   Detalle
                 </label>
                 <textarea
@@ -120,17 +129,17 @@ export default function Home() {
                   }}
                   placeholder="Describe las características principales..."
                   rows={4}
-                  className="mt-1.5 w-full resize-y rounded-lg border border-zinc-200 bg-white px-3 py-2.5 text-zinc-900 placeholder:text-zinc-400 outline-none ring-zinc-900/5 transition focus:border-emerald-500 focus:ring-2 focus:ring-emerald-500/20"
+                  className="mt-1.5 w-full resize-y rounded-lg border border-amber-200/90 bg-white px-3 py-2.5 text-stone-900 placeholder:text-stone-400 outline-none transition focus:border-amber-500 focus:ring-2 focus:ring-amber-400/30"
                 />
               </div>
 
               <div>
-                <label htmlFor="product-value" className="block text-sm font-medium text-zinc-800">
+                <label htmlFor="product-value" className="block text-sm font-medium text-stone-800">
                   Valor
                 </label>
-                <div className="mt-1.5 flex overflow-hidden rounded-lg border border-zinc-200 bg-white ring-zinc-900/5 transition focus-within:border-emerald-500 focus-within:ring-2 focus-within:ring-emerald-500/20">
+                <div className="mt-1.5 flex overflow-hidden rounded-lg border border-amber-200/90 bg-white transition focus-within:border-amber-500 focus-within:ring-2 focus-within:ring-amber-400/30">
                   <span
-                    className="flex items-center border-r border-zinc-200 bg-zinc-50 px-3 text-sm font-semibold text-zinc-700"
+                    className="flex items-center border-r border-amber-200 bg-[#f8f4eb] px-3 text-sm font-semibold text-amber-900/80"
                     aria-hidden
                   >
                     $
@@ -145,13 +154,13 @@ export default function Home() {
                       setForm((f) => ({ ...f, value: e.target.value }));
                     }}
                     placeholder="0.00"
-                    className="min-w-0 flex-1 border-0 bg-transparent px-3 py-2.5 text-zinc-900 placeholder:text-zinc-400 outline-none"
+                    className="min-w-0 flex-1 border-0 bg-transparent px-3 py-2.5 text-stone-900 placeholder:text-stone-400 outline-none"
                   />
                 </div>
               </div>
 
               {formError ? (
-                <p className="text-sm text-red-600" role="alert">
+                <p className="text-sm text-red-700" role="alert">
                   {formError}
                 </p>
               ) : null}
@@ -159,7 +168,7 @@ export default function Home() {
               <button
                 type="button"
                 onClick={handleAddProduct}
-                className="w-full rounded-lg bg-emerald-600 px-4 py-3 text-sm font-semibold text-white shadow-sm transition hover:bg-emerald-700 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-600"
+                className="w-full rounded-lg bg-amber-600 px-4 py-3 text-sm font-semibold text-white shadow-sm transition hover:bg-amber-700 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-amber-600"
               >
                 + Agregar Producto
               </button>
@@ -168,21 +177,21 @@ export default function Home() {
         </section>
 
         <section className="flex min-h-[320px] flex-1 flex-col">
-          <div className="flex h-full min-h-0 flex-1 flex-col rounded-xl border border-zinc-100 bg-white p-6 shadow-md shadow-zinc-200/50">
+          <div className="flex h-full min-h-0 flex-1 flex-col rounded-xl border border-amber-100 bg-[#fffdf8] p-6 shadow-md shadow-amber-900/10">
             <div className="flex flex-wrap items-start justify-between gap-3">
-              <h2 className="text-lg font-bold text-zinc-900 sm:text-xl">Vitrina de Productos</h2>
-              <span className="inline-flex items-center rounded-full bg-emerald-50 px-3 py-1 text-xs font-semibold text-emerald-800 ring-1 ring-emerald-200/80">
+              <h2 className="text-lg font-bold text-stone-900 sm:text-xl">Vitrina de Productos</h2>
+              <span className="inline-flex items-center rounded-full bg-amber-100/90 px-3 py-1 text-xs font-semibold text-amber-950 ring-1 ring-amber-300/60">
                 [{products.length}] Artículos registrados
               </span>
             </div>
 
             {products.length === 0 ? (
               <div className="flex flex-1 flex-col items-center justify-center gap-3 py-12 text-center">
-                <BoxIcon className="text-zinc-300" />
-                <h3 className="text-base font-semibold text-zinc-800 sm:text-lg">
+                <BoxIcon className="text-amber-300" />
+                <h3 className="text-base font-semibold text-stone-800 sm:text-lg">
                   Tu catálogo está vacío
                 </h3>
-                <p className="max-w-sm text-sm text-zinc-500">
+                <p className="max-w-sm text-sm text-stone-600">
                   Registra tu primer producto en el panel izquierdo para verlo aparecer aquí
                   instantáneamente.
                 </p>
@@ -192,11 +201,11 @@ export default function Home() {
                 {products.map((product) => (
                   <li
                     key={product.id}
-                    className="rounded-lg border border-zinc-100 bg-zinc-50/50 p-4 shadow-sm ring-1 ring-zinc-100"
+                    className="rounded-lg border border-amber-100 bg-[#f8f4eb] p-4 shadow-sm ring-1 ring-amber-100/80"
                   >
-                    <p className="font-semibold text-zinc-900">{product.name}</p>
-                    <p className="mt-1 text-sm text-zinc-600">{product.details}</p>
-                    <p className="mt-2 text-sm font-bold text-emerald-700">
+                    <p className="font-semibold text-stone-900">{product.name}</p>
+                    <p className="mt-1 text-sm text-stone-600">{product.details}</p>
+                    <p className="mt-2 text-sm font-bold text-amber-800">
                       ${product.value.toLocaleString("es-MX", { minimumFractionDigits: 2, maximumFractionDigits: 2 })}
                     </p>
                   </li>
@@ -207,9 +216,9 @@ export default function Home() {
         </section>
       </main>
 
-      <footer className="mt-auto border-t border-zinc-800 bg-zinc-900 py-5">
-        <p className="px-4 text-center text-sm text-white">
-          Desarrollado por Jose Emilio Motta Mercado 4DPGM
+      <footer className="mt-auto border-t border-stone-800 bg-[#2c2419] py-5">
+        <p className="px-4 text-center text-sm text-[#f5ead8]">
+          Desarrollado por catia guadalume mendoza sillva — Grupo: 4DPGM
         </p>
       </footer>
     </div>
